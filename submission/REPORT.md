@@ -3,7 +3,7 @@
 Nhóm: Nguyễn Thị Hải Yến (cá nhân) · Máy: Colab T4 · Adapter: live (tự train)
 Đường: LogiX · Model: Qwen3-0.6B
 Repo: K5-L3A-Track3-Day21-NguyenThiHaiYen-2A202603567-LoRASFT · Thành viên và đóng góp: xem `TEAM.md`
-Link adapter / GGUF: [điền link HF hoặc Drive] · Công cụ AI đã dùng: Claude Code (kiểm tra bài nộp, hỗ trợ viết §1, §4, §5)
+Link adapter / GGUF: https://drive.google.com/drive/folders/1AngvQ5tJ3kCUGLwXj8u3UMSUlSIPsz9Q?usp=sharing (thư mục Lab21: adapter `n21-lora/` và GGUF `n21-f16`, `n21-Q8_0`, `n21-Q4_K_M`) · Notebook: https://colab.research.google.com/drive/1xcrPcTb6Enk8bFB0UYWpTwViqDxS1cuR?usp=sharing · Công cụ AI đã dùng: Claude Code (kiểm tra bài nộp, hỗ trợ viết §1, §4, §5)
 
 ## 1 · Mask audit
 Ở mode decision chỉ 37/1194 token (3,1%) được tính loss: lệnh `<tool_call>` cuối của dòng cùng `<|im_end|>`, để model học cả quyết định lẫn lúc dừng. System prompt, câu hỏi người dùng, các lượt trước và tool result đều bị loại; tool result là dữ liệu môi trường trả về, nếu tính loss model sẽ học bịa observation thay vì gọi tool. Prompt lúc inference là prefix của text training (True), còn render cả trajectory chỉ đúng prefix 1/4 lượt, nên mỗi quyết định được tách thành một dòng train.
